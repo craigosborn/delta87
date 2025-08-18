@@ -1,0 +1,31 @@
+[package]
+name = "delta87"
+version = "0.1.0"
+edition = "2024"
+authors = ["Craig Osborn <craig@craigosborn.dev>"]
+description = "Decode delta87 files into raster images."
+license-file = "LICENSE"
+
+[profile.dev]
+opt-level = 3
+debug = false
+overflow-checks = true
+panic = 'unwind'
+
+[features]
+default = ["cli"]
+cli = ["tokio", "futures"]
+
+[[bin]]
+name = "delta87"
+path = "src/bin/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+image = "0.25.6"
+futures = { version = "0.3.31", optional = true }
+tokio = { version = "1", features = [
+  "rt-multi-thread",
+  "macros",
+  "fs",
+], optional = true }
