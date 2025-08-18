@@ -11,6 +11,7 @@ pub enum Delta87Error {
     BadHeaderEncoding,
     FileSmallerThanDataStart,
     UnknownBayerFormat(String),
+    InsufficientSamplesToDemosaickImage,
     FailedToCreateImage,
 }
 

@@ -1,5 +1,7 @@
 // DPCM decoding with 0x87 mid-bias and absolute 12-bit refresh codes
 
+// TODO this works for YYYY but BGGR may have a slightly different packing
+
 const MID: u8 = 0x87;
 
 pub fn unpack(payload: &[u8], n: Option<usize>) -> Vec<u16> {
@@ -15,7 +17,6 @@ pub fn unpack(payload: &[u8], n: Option<usize>) -> Vec<u16> {
             zero = true;
             last = (byte as u16) << 8;
         } else {
-          // TODO I think saturation is causing artifacts
             if byte > MID {
                 last = last.saturating_add((byte - MID) as u16);
             } else {

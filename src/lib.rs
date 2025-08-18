@@ -5,10 +5,10 @@ mod dpcm;
 mod error;
 mod header;
 
-pub use error::{Delta87Error, Result};
-pub use header::Header;
 pub use bayer::BayerFormat;
 pub use dpcm::unpack;
+pub use error::{Delta87Error, Result};
+pub use header::Header;
 
 #[derive(Debug, Clone)]
 pub struct Delta87 {
@@ -49,7 +49,7 @@ impl Delta87 {
             }
             BayerFormat::BGGR => {
                 // 16bit color (but its really 8bit)
-                let pixels = bayer::bggr_to_rgb(&self.samples, width as usize, height as usize);
+                let pixels = bayer::demosaic_bggr(&self.samples, width as usize, height as usize)?;
                 match ImageBuffer::from_raw(width, height, pixels) {
                     Some(img) => Ok(DynamicImage::ImageRgb16(img)),
                     None => Err(Delta87Error::FailedToCreateImage),

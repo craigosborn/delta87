@@ -75,6 +75,6 @@ This is a mix of differential coding with absolute refresh values.
 
 # Bugs and Limitations
 
-- Decoding artifacts in BGGR (RGB) images. Likely related to overflow handling or `0xFF` as a special symbol.
-- Bayer filter demosaicking is the simplest possible algorithm. Bilinear interpolation would improve image quality.
+- Decoding artifacts (streaks) in BGGR images, possibly a due to a slightly different encoding than YYYY.
+- Better bayer filter demosaicking and post processing may improve RGB image quality.
 - File extensions are not checked. Decoding error is the only indication that a file is not delta87 format.
